@@ -10,21 +10,15 @@ jobs:
     permissions:
       contents: write
     steps:
-      # 只生成语言占比和编码习惯，不显示贡献数、日历、连续天数、星标数
-      # Languages and habits only: no contribution counts, calendar, streaks or star counts
-      - name: Right column (languages, habits)
+      # 只生成语言占比 / Languages only
+      - name: Languages
         uses: lowlighter/metrics@latest
         with:
-          filename: metrics.right.svg
+          filename: metrics.languages.svg
           token: ${{ secrets.METRICS_TOKEN }}
           config_timezone: Asia/Shanghai
           base: ""
           plugin_languages: yes
-          plugin_languages_sections: most-used, recently-used
+          plugin_languages_sections: most-used
           plugin_languages_details: percentage
           plugin_languages_limit: 6
-          plugin_habits: yes
-          plugin_habits_from: 200
-          plugin_habits_days: 14
-          plugin_habits_facts: yes
-          plugin_habits_charts: yes
